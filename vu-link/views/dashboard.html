@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Vu Link - پنل کاربری</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tahoma', 'Segoe UI', system-ui, sans-serif;
+            background: #f5f5f5;
+            padding-bottom: 80px;
+        }
+
+        /* هدر */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 0 0 24px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+        }
+
+        .username-badge {
+            background: rgba(255,255,255,0.15);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: inline-block;
+        }
+
+        .public-link {
+            margin-top: 12px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .public-link input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 12px;
+            font-size: 12px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .public-link input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .btn-small {
+            background: white;
+            color: #667eea;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* تب‌ها */
+        .tabs {
+            display: flex;
+            background: white;
+            margin: 20px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        /* محتوای تب‌ها */
+        .tab-content {
+            display: none;
+            background: white;
+            margin: 0 20px 20px;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* فرم‌ها */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        /* کارت بانکی */
+        .card-preview {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 20px;
+            padding: 20px;
+            color: white;
+            margin-top: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .card-preview:active {
+            transform: scale(0.98);
+        }
+
+        .card-number {
+            font-size: 20px;
+            letter-spacing: 2px;
+            font-family: monospace;
+            direction: ltr;
+        }
+
+        /* آیتم‌های لینک و نمونه کار */
+        .link-item, .portfolio-item {
+            background: #f9f9f9;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .delete-btn {
+            background: #ff4757;
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        /* شبکه اجتماعی */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .social-item input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        .badge {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .premium-badge {
+            background: linear-gradient(135deg, #f9a825 0%, #f57f17 100%);
+            color: white;
+        }
+
+        /* نوتیفیکیشن */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: #333;
+            color: white;
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+            z-index: 1000;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-top">
+            <div class="logo">✨ Vu Link</div>
+            <a href="/logout" class="logout-btn">خروج</a>
+        </div>
+        <div class="public-link">
+            <input type="text" id="usernameInput" placeholder="نام کاربری (لینک عمومی شما)">
+            <button class="btn-small" onclick="updateUsername()">ذخیره</button>
+        </div>
+        <div class="username-badge" id="publicUrlPreview"></div>
+    </div>
+
+    <!-- تب‌ها -->
+    <div class="tabs">
+        <div class="tab active" data-tab="profile">👤 پروفایل</div>
+        <div class="tab" data-tab="links">🔗 لینک‌ها</div>
+        <div class="tab" data-tab="portfolio">📷 نمونه کار</div>
+        <div class="tab" data-tab="booking">📅 بوکینگ</div>
+        <div class="tab" data-tab="subscription">⭐ اشتراک</div>
+    </div>
+
+    <!-- تب پروفایل -->
+    <div id="profile" class="tab-content active">
+        <form id="profileForm">
+            <div class="form-group">
+                <label>نام و نام خانوادگی</label>
+                <input type="text" id="name" placeholder="نام خود را وارد کنید">
+            </div>
+            <div class="form-group">
+                <label>بیوگرافی</label>
+                <textarea id="bio" rows="3" placeholder="درباره خودتان بنویسید..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>آدرس</label>
+                <input type="text" id="address" placeholder="آدرس محل کسب و کار">
+            </div>
+            <div class="form-group">
+                <label>شماره کارت بانکی</label>
+                <input type="text" id="cardNumber" placeholder="۶۰۳۷-****-****-****" maxlength="19">
+            </div>
+            <button type="submit">💾 ذخیره تغییرات</button>
+        </form>
+
+        <div id="cardPreview" class="card-preview" onclick="copyCardNumber()">
+            <div>💳 کارت به کارت</div>
+            <div class="card-number" id="cardDisplay">شماره کارت ثبت نشده</div>
+            <div style="font-size: 12px; margin-top: 8px;">👆 برای کپی کلیک کنید</div>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <h4>🌐 شبکه‌های اجتماعی</h4>
+            <div class="social-grid" id="socialLinks">
+                <!-- توسط JS پر می‌شود -->
+            </div>
+        </div>
+    </div>
+
+    <!-- تب لینک‌ها -->
+    <div id="links" class="tab-content">
+        <div class="form-group">
+            <label>عنوان لینک</label>
+            <input type="text" id="linkTitle" placeholder="مثال: اینستاگرام من">
+        </div>
+        <div class="form-group">
+            <label>آدرس لینک</label>
+            <input type="url" id="linkUrl" placeholder="https://...">
+        </div>
+        <button onclick="addLink()">➕ افزودن لینک</button>
+        
+        <div style="margin-top: 20px;">
+            <h4>🔗 لینک‌های شما</h4>
+            <div id="linksList"></div>
+        </div>
+    </div>
+
+    <!-- تب نمونه کار -->
+    <div id="portfolio" class="tab-content">
+        <div class="form-group">
+            <label>آپلود عکس یا فیلم</label>
+            <input type="file" id="portfolioFile" accept="image/*,video/*">
+        </div>
+        <button onclick="uploadPortfolio()">📤 آپلود نمونه کار</button>
+        
+        <div style="margin-top: 20px;">
+            <h4>🖼️ نمونه کارها</h4>
+            <div id="portfolioList"></div>
+        </div>
+    </div>
+
+    <!-- تب بوکینگ -->
+    <div id="booking" class="tab-content">
+        <h4>📋 درخواست‌های نوبت</h4>
+        <div id="bookingsList"></div>
+    </div>
+
+    <!-- تب اشتراک -->
+    <div id="subscription" class="tab-content">
+        <div id="subscriptionInfo"></div>
+        <div style="margin-top: 20px;">
+            <h3>🎁 پکیج‌های ویژه</h3>
+            <div style="background: #f9f9f9; padding: 16px; border-radius: 16px; margin-top: 12px;">
+                <strong>✨ اشتراک ویژه</strong>
+                <ul style="margin-top: 12px; margin-right: 20px;">
+                    <li>✅ لینک‌های نامحدود</li>
+                    <li>✅ آپلود نامحدود عکس و فیلم</li>
+                    <li>✅ کاور اختصاصی برای پروفایل</li>
+                    <li>✅ آمار بازدید</li>
+                    <li>✅ فرم تماس</li>
+                    <li>✅ تم رنگی سفارشی</li>
+                </ul>
+                <div style="margin-top: 16px;">
+                    <p>📅 ماهانه: ۳۰۰,۰۰۰ تومان</p>
+                    <p>📅 ۳ ماهه: ۸۰۰,۰۰۰ تومان</p>
+                    <p>📅 سالانه: ۲,۰۰۰,۰۰۰ تومان</p>
+                </div>
+                <button onclick="showUpgradeMessage()" style="margin-top: 16px;">⭐ خرید اشتراک ویژه</button>
+                <p style="font-size: 12px; color: #999; margin-top: 12px;">*نسخه اول - برای خرید با پشتیبانی تماس بگیرید</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        let currentUser = null;
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 2000);
+        }
+
+        // بارگذاری اطلاعات کاربر
+        async function loadUserData() {
+            try {
+                const res = await fetch('/api/user');
+                const data = await res.json();
+                currentUser = data.user;
+                
+                // پر کردن فرم پروفایل
+                document.getElementById('name').value = data.user.name || '';
+                document.getElementById('bio').value = data.user.bio || '';
+                document.getElementById('address').value = data.user.address || '';
+                document.getElementById('cardNumber').value = data.user.cardNumber || '';
+                document.getElementById('usernameInput').value = data.user.username || '';
+                
+                // نمایش کارت
+                if (data.user.cardNumber) {
+                    const masked = data.user.cardNumber.replace(/(\d{4})(\d{4})(\d{4})(\d{4})/, '$1-$2-$3-$4');
+                    document.getElementById('cardDisplay').textContent = masked;
+                } else {
+                    document.getElementById('cardDisplay').textContent = 'شماره کارت ثبت نشده';
+                }
+                
+                // لینک عمومی
+                document.getElementById('publicUrlPreview').innerHTML = `🔗 vulink.ir/@${data.user.username || 'username'}`;
+                
+                // شبکه‌های اجتماعی
+                renderSocialLinks(data.user.socialLinks || {});
+                
+                // لیست لینک‌ها
+                renderLinks(data.links);
+                
+                // لیست نمونه کارها
+                renderPortfolio(data.portfolio);
+                
+                // وضعیت اشتراک
+                renderSubscription(data.user);
+                
+                // بارگذاری بوکینگ‌ها
+                loadBookings();
+                
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function renderSocialLinks(socials) {
+            const platforms = ['bale', 'eita', 'rubika', 'soroush', 'aparat', 'gap', 'shad', 'telegram', 'instagram'];
+            const names = {
+                bale: 'بله', eita: 'ایتا', rubika: 'روبیکا', soroush: 'سروش',
+                aparat: 'آپارات', gap: 'گپ', shad: 'شاد', telegram: 'تلگرام', instagram: 'اینستاگرام'
+            };
+            
+            let html = '';
+            for (let p of platforms) {
+                html += `
+                    <div class="social-item">
+                        <label>${names[p]}</label>
+                        <input type="text" id="social_${p}" value="${socials[p] || ''}" placeholder="لینک ${names[p]}">
+                    </div>
+                `;
+            }
+            document.getElementById('socialLinks').innerHTML = html;
+        }
+
+        function renderLinks(links) {
+            if (!links || links.length === 0) {
+                document.getElementById('linksList').innerHTML = '<p style="color: #999;">هیچ لینکی ثبت نشده است</p>';
+                return;
+            }
+            
+            let html = '';
+            for (let link of links) {
+                html += `
+                    <div class="link-item">
+                        <div>
+                            <strong>${escapeHtml(link.title)}</strong><br>
+                            <small style="color: #666;">${escapeHtml(link.url)}</small>
+                        </div>
+                        <button class="delete-btn" onclick="deleteLink('${link._id}')">حذف</button>
+                    </div>
+                `;
+            }
+            document.getElementById('linksList').innerHTML = html;
+        }
+
+        function renderPortfolio(portfolio) {
+            if (!portfolio || portfolio.length === 0) {
+                document.getElementById('portfolioList').innerHTML = '<p style="color: #999;">هیچ نمونه کاری ثبت نشده است</p>';
+                return;
+            }
+            
+            let html = '';
+            for (let item of portfolio) {
+                if (item.type === 'image') {
+                    html += `
+                        <div class="portfolio-item">
+                            <img src="${item.filePath}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+                            <button class="delete-btn" onclick="deletePortfolio('${item._id}')">حذف</button>
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div class="portfolio-item">
+                            <video src="${item.filePath}" style="width: 60px; height: 60px; object-fit: cover;"></video>
+                            <button class="delete-btn" onclick="deletePortfolio('${item._id}')">حذف</button>
+                        </div>
+                    `;
+                }
+            }
+            document.getElementById('portfolioList').innerHTML = html;
+        }
+
+        function renderSubscription(user) {
+            const isPremium = user.subscription === 'premium';
+            const expiry = user.subscriptionExpiry ? new Date(user.subscriptionExpiry).toLocaleDateString('fa-IR') : 'ندارد';
+            
+            let html = `
+                <div style="text-align: center; padding: 20px;">
+                    <div class="badge ${isPremium ? 'premium-badge' : ''}" style="font-size: 18px; padding: 8px 24px;">
+                        ${isPremium ? '⭐ کاربر ویژه' : '📋 کاربر رایگان'}
+                    </div>
+                    ${isPremium ? `<p style="margin-top: 12px;">اعتبار تا: ${expiry}</p>` : ''}
+                </div>
+            `;
+            document.getElementById('subscriptionInfo').innerHTML = html;
+        }
+
+        async function loadBookings() {
+            try {
+                const res = await fetch('/api/bookings');
+                const bookings = await res.json();
+                
+                if (!bookings.length) {
+                    document.getElementById('bookingsList').innerHTML = '<p style="color: #999;">هیچ درخواست نوبتی وجود ندارد</p>';
+                    return;
+                }
+                
+                let html = '';
+                for (let b of bookings) {
+                    const statusText = {
+                        pending: '⏳ در انتظار تایید',
+                        confirmed: '✅ تایید شده',
+                        cancelled: '❌ لغو شده',
+                        completed: '✔️ انجام شده'
+                    }[b.status] || b.status;
+                    
+                    html += `
+                        <div style="background: #f9f9f9; padding: 12px; border-radius: 12px; margin-bottom: 12px;">
+                            <div><strong>${escapeHtml(b.customerName)}</strong> - ${b.customerPhone}</div>
+                            <div>📅 ${b.date} | 🕐 ${b.time}</div>
+                            <div>وضعیت: ${statusText}</div>
+                            ${b.note ? `<div>📝 ${escapeHtml(b.note)}</div>` : ''}
+                            <div style="margin-top: 8px; display: flex; gap: 8px;">
+                                ${b.status === 'pending' ? `<button onclick="updateBooking('${b._id}', 'confirm')" style="background: #28a745;">تایید</button>` : ''}
+                                ${b.status === 'pending' ? `<button onclick="updateBooking('${b._id}', 'cancel')" style="background: #ff4757;">رد</button>` : ''}
+                                ${b.status === 'confirmed' ? `<button onclick="updateBooking('${b._id}', 'complete')" style="background: #17a2b8;">انجام شد</button>` : ''}
+                            </div>
+                        </div>
+                    `;
+                }
+                document.getElementById('bookingsList').innerHTML = html;
+                
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function updateUsername() {
+            const username = document.getElementById('usernameInput').value;
+            if (!username) {
+                showToast('لطفاً نام کاربری وارد کنید');
+                return;
+            }
+            
+            if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+                showToast('نام کاربری باید ۳ تا ۲۰ حرف انگلیسی، عدد یا زیرخط باشد');
+                return;
+            }
+            
+            try {
+                const res = await fetch('/api/username', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username })
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    showToast('نام کاربری با موفقیت تغییر کرد');
+                    document.getElementById('publicUrlPreview').innerHTML = `🔗 vulink.ir/@${username}`;
+                } else {
+                    showToast(data.message);
+                }
+            } catch (err) {
+                showToast('خطا در ارتباط با سرور');
+            }
+        }
+
+        async function addLink() {
+            const title = document.getElementById('linkTitle').value;
+            const url = document.getElementById('linkUrl').value;
+            
+            if (!title || !url) {
+                showToast('لطفاً عنوان و آدرس لینک را وارد کنید');
+                return;
+            }
+            
+            try {
+                const res = await fetch('/api/link', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ title, url })
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    showToast('لینک با موفقیت اضافه شد');
+                    document.getElementById('linkTitle').value = '';
+                    document.getElementById('linkUrl').value = '';
+                    loadUserData();
+                } else {
+                    showToast(data.message);
+                }
+            } catch (err) {
+                showToast('خطا در ارتباط با سرور');
+            }
+        }
+
+        async function deleteLink(id) {
+            if (!confirm('آیا از حذف این لینک مطمئن هستید؟')) return;
+            
+            try {
+                await fetch(`/api/link/${id}`, { method: 'DELETE' });
+                showToast('لینک حذف شد');
+                loadUserData();
+            } catch (err) {
+                showToast('خطا در حذف');
+            }
+        }
+
+        async function uploadPortfolio() {
+            const file = document.getElementById('portfolioFile').files[0];
+            if (!file) {
+                showToast('لطفاً یک فایل انتخاب کنید');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            try {
+                const res = await fetch('/api/portfolio', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    showToast('نمونه کار با موفقیت آپلود شد');
+                    document.getElementById('portfolioFile').value = '';
+                    loadUserData();
+                } else {
+                    showToast(data.message);
+                }
+            } catch (err) {
+                showToast('خطا در آپلود');
+            }
+        }
+
+        async function deletePortfolio(id) {
+            if (!confirm('آیا از حذف این نمونه کار مطمئن هستید؟')) return;
+            
+            try {
+                await fetch(`/api/portfolio/${id}`, { method: 'DELETE' });
+                showToast('نمونه کار حذف شد');
+                loadUserData();
+            } catch (err) {
+                showToast('خطا در حذف');
+            }
+        }
+
+        async function updateBooking(id, action) {
+            try {
+                await fetch(`/api/booking/${id}/${action}`, { method: 'POST' });
+                showToast('وضعیت نوبت بروزرسانی شد');
+                loadBookings();
+            } catch (err) {
+                showToast('خطا در بروزرسانی');
+            }
+        }
+
+        function copyCardNumber() {
+            const card = document.getElementById('cardNumber').value;
+            if (card) {
+                navigator.clipboard.writeText(card);
+                showToast('شماره کارت کپی شد');
+            } else {
+                showToast('شماره کارتی ثبت نشده است');
+            }
+        }
+
+        function showUpgradeMessage() {
+            showToast('برای خرید اشتراک با پشتیبانی تماس بگیرید: ۰۹۱۲۳۴۵۶۷۸۹');
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        // ذخیره پروفایل
+        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const socialLinks = {};
+            const platforms = ['bale', 'eita', 'rubika', 'soroush', 'aparat', 'gap', 'shad', 'telegram', 'instagram'];
+            for (let p of platforms) {
+                const val = document.getElementById(`social_${p}`).value;
+                if (val) socialLinks[p] = val;
+            }
+            
+            const data = {
+                name: document.getElementById('name').value,
+                bio: document.getElementById('bio').value,
+                address: document.getElementById('address').value,
+                cardNumber: document.getElementById('cardNumber').value,
+                socialLinks
+            };
+            
+            try {
+                const res = await fetch('/api/profile', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await res.json();
+                
+                if (result.success) {
+                    showToast('اطلاعات با موفقیت ذخیره شد');
+                    loadUserData();
+                } else {
+                    showToast('خطا در ذخیره');
+                }
+            } catch (err) {
+                showToast('خطا در ارتباط با سرور');
+            }
+        });
+
+        // مدیریت تب‌ها
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.dataset.tab;
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // بارگذاری اولیه
+        loadUserData();
+    </script>
+</body>
+</html>

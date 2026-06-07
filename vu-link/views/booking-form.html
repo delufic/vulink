@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Vu Link - رزرو نوبت</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tahoma', 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 32px;
+            padding: 32px 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group input[type="date"], 
+        .form-group input[type="time"] {
+            direction: ltr;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 16px;
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .message {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .message.error {
+            background: #fee;
+            color: #c00;
+        }
+
+        .message.success {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="logo">✨ Vu Link</div>
+            <div class="subtitle">رزرو نوبت</div>
+
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label>👤 نام و نام خانوادگی (اختیاری)</label>
+                    <input type="text" id="customerName" placeholder="مثال: علی محمدی">
+                </div>
+
+                <div class="form-group">
+                    <label>📱 شماره موبایل *</label>
+                    <input type="tel" id="customerPhone" placeholder="09123456789" required>
+                </div>
+
+                <div class="form-group">
+                    <label>📅 تاریخ</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label>🕐 ساعت</label>
+                    <input type="time" id="time" required>
+                </div>
+
+                <div class="form-group">
+                    <label>📝 توضیحات (اختیاری)</label>
+                    <textarea id="note" rows="3" placeholder="توضیحات بیشتر..."></textarea>
+                </div>
+
+                <button type="submit">📅 ثبت درخواست نوبت</button>
+            </form>
+
+            <a href="javascript:history.back()" class="back-link">← بازگشت به صفحه قبلی</a>
+
+            <div id="message" class="message hidden"></div>
+        </div>
+    </div>
+
+    <script>
+        const username = window.location.pathname.split('/booking/')[1];
+
+        document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const customerName = document.getElementById('customerName').value;
+            const customerPhone = document.getElementById('customerPhone').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const note = document.getElementById('note').value;
+            
+            if (!customerPhone) {
+                showMessage('لطفاً شماره موبایل را وارد کنید', 'error');
+                return;
+            }
+            
+            if (!date || !time) {
+                showMessage('لطفاً تاریخ و ساعت را انتخاب کنید', 'error');
+                return;
+            }
+            
+            // اعتبارسنجی تاریخ (نمی‌تواند از امروز کمتر باشد)
+            const today = new Date().toISOString().split('T')[0];
+            if (date < today) {
+                showMessage('تاریخ انتخاب شده معتبر نیست', 'error');
+                return;
+            }
+            
+            try {
+                const res = await fetch('/api/booking', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username,
+                        customerName,
+                        customerPhone,
+                        date,
+                        time,
+                        note
+                    })
+                });
+                
+                const data = await res.json();
+                
+                if (data.success) {
+                    showMessage('✅ ' + data.message, 'success');
+                    document.getElementById('bookingForm').reset();
+                    setTimeout(() => {
+                        window.location.href = `/@${username}`;
+                    }, 2000);
+                } else {
+                    showMessage('❌ ' + data.message, 'error');
+                }
+                
+            } catch (err) {
+                showMessage('خطا در ارتباط با سرور', 'error');
+            }
+        });
+        
+        function showMessage(msg, type) {
+            const msgDiv = document.getElementById('message');
+            msgDiv.textContent = msg;
+            msgDiv.className = `message ${type}`;
+            msgDiv.classList.remove('hidden');
+            setTimeout(() => {
+                msgDiv.classList.add('hidden');
+            }, 4000);
+        }
+        
+        // تنظیم حداقل تاریخ به امروز
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').min = today;
+    </script>
+</body>
+</html>

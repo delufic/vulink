@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Vu Link - صفحه کاربر</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tahoma', 'Segoe UI', system-ui, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+        }
+
+        /* کاور */
+        .cover {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+        }
+
+        .cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* آواتار */
+        .avatar-section {
+            position: relative;
+            text-align: center;
+            margin-top: -50px;
+            padding-bottom: 16px;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid white;
+            background: white;
+            object-fit: cover;
+        }
+
+        /* اطلاعات اصلی */
+        .info {
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .bio {
+            color: #666;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        /* دکمه بوکینگ */
+        .booking-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 16px auto;
+            display: inline-block;
+            cursor: pointer;
+            width: calc(100% - 40px);
+            max-width: 280px;
+        }
+
+        .booking-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* کارت اطلاعات تماس */
+        .contact-card {
+            background: white;
+            margin: 16px 20px;
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: #f0f2f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-label {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .contact-value {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        /* کارت بانکی */
+        .bank-card {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            margin: 16px 20px;
+            border-radius: 20px;
+            padding: 20px;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .bank-card:active {
+            transform: scale(0.98);
+        }
+
+        .bank-card-title {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+
+        .bank-card-number {
+            font-size: 20px;
+            letter-spacing: 2px;
+            font-family: monospace;
+            direction: ltr;
+            text-align: center;
+        }
+
+        /* لینک‌های مفید */
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            padding: 0 20px;
+            margin: 20px 0 12px;
+            color: #333;
+        }
+
+        .link-item {
+            background: white;
+            margin: 8px 20px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #333;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .link-item:active {
+            transform: scale(0.98);
+        }
+
+        .link-icon {
+            width: 40px;
+            height: 40px;
+            background: #f0f2f5;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .link-title {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .link-arrow {
+            color: #999;
+        }
+
+        /* شبکه اجتماعی */
+        .social-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            padding: 16px 20px;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .social-icon:active {
+            transform: scale(0.95);
+        }
+
+        /* گالری */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            padding: 0 16px 20px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        /* مودال برای نمایش بزرگ عکس/فیلم */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .modal-content img, .modal-content video {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 16px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* فرم تماس (فقط اشتراک) */
+        .contact-form {
+            background: white;
+            margin: 16px 20px;
+            border-radius: 20px;
+            padding: 20px;
+            display: none;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            font-family: inherit;
+        }
+
+        /* نوتیفیکیشن */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: #333;
+            color: white;
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+            z-index: 1100;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="cover" id="cover"></div>
+        
+        <div class="avatar-section">
+            <img class="avatar" id="avatar" src="/images/default-avatar.png" alt="avatar">
+        </div>
+
+        <div class="info">
+            <div class="name" id="name">در حال بارگذاری...</div>
+            <div class="bio" id="bio"></div>
+        </div>
+
+        <div style="text-align: center;">
+            <button class="booking-btn" onclick="goToBooking()">📅 رزرو نوبت</button>
+        </div>
+
+        <!-- اطلاعات تماس -->
+        <div class="contact-card" id="contactCard" style="display: none;">
+            <div class="contact-item" id="phoneItem" style="display: none;" onclick="callPhone()">
+                <div class="contact-icon">📞</div>
+                <div class="contact-info">
+                    <div class="contact-label">شماره تماس</div>
+                    <div class="contact-value" id="phone"></div>
+                </div>
+            </div>
+            <div class="contact-item" id="addressItem" style="display: none;" onclick="openMap()">
+                <div class="contact-icon">📍</div>
+                <div class="contact-info">
+                    <div class="contact-label">آدرس</div>
+                    <div class="contact-value" id="address"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- کارت بانکی -->
+        <div class="bank-card" id="bankCard" style="display: none;" onclick="copyCard()">
+            <div class="bank-card-title">💳 کارت به کارت</div>
+            <div class="bank-card-number" id="cardNumber"></div>
+            <div style="font-size: 10px; text-align: center; margin-top: 8px;">👆 کلیک برای کپی</div>
+        </div>
+
+        <!-- شبکه‌های اجتماعی -->
+        <div class="section-title">🌐 شبکه‌های اجتماعی</div>
+        <div class="social-grid" id="socialGrid"></div>
+
+        <!-- لینک‌های مفید -->
+        <div class="section-title">🔗 لینک‌های مفید</div>
+        <div id="linksList"></div>
+
+        <!-- گالری نمونه کار -->
+        <div class="section-title" id="galleryTitle" style="display: none;">📷 نمونه کارها</div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+
+        <!-- فرم تماس (فقط اشتراک) -->
+        <div class="contact-form" id="contactForm">
+            <h4 style="margin-bottom: 12px;">📩 ارسال پیام</h4>
+            <input type="text" id="contactName" placeholder="نام شما">
+            <input type="tel" id="contactPhone" placeholder="شماره تماس">
+            <textarea id="contactMessage" rows="3" placeholder="متن پیام..."></textarea>
+            <button onclick="sendContactMessage()" style="width: 100%; padding: 12px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 12px;">ارسال پیام</button>
+        </div>
+    </div>
+
+    <!-- مودال گالری -->
+    <div id="modal" class="modal" onclick="closeModal()">
+        <div class="modal-close">✕</div>
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        let currentUsername = window.location.pathname.split('/@')[1];
+        let currentUser = null;
+        let currentLinks = [];
+        let currentPortfolio = [];
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 2000);
+        }
+
+        async function loadProfile() {
+            try {
+                const res = await fetch(`/api/public/${currentUsername}`);
+                if (!res.ok) {
+                    document.getElementById('name').textContent = 'کاربر یافت نشد';
+                    return;
+                }
+                const data = await res.json();
+                currentUser = data.user;
+                currentLinks = data.links;
+                currentPortfolio = data.portfolio;
+
+                // اطلاعات پایه
+                document.getElementById('name').textContent = currentUser.name || currentUser.username;
+                document.getElementById('bio').textContent = currentUser.bio || '';
+                
+                // آواتار
+                if (currentUser.avatar && currentUser.avatar !== '/images/default-avatar.png') {
+                    document.getElementById('avatar').src = currentUser.avatar;
+                }
+                
+                // کاور
+                if (currentUser.cover) {
+                    document.getElementById('cover').innerHTML = `<img src="${currentUser.cover}" alt="cover">`;
+                } else {
+                    document.getElementById('cover').style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                }
+
+                // اطلاعات تماس
+                if (currentUser.phone) {
+                    document.getElementById('phoneItem').style.display = 'flex';
+                    document.getElementById('phone').textContent = currentUser.phone;
+                    document.getElementById('contactCard').style.display = 'block';
+                }
+                
+                if (currentUser.address) {
+                    document.getElementById('addressItem').style.display = 'flex';
+                    document.getElementById('address').textContent = currentUser.address;
+                    document.getElementById('contactCard').style.display = 'block';
+                }
+
+                // کارت بانکی
+                if (currentUser.cardNumber && currentUser.cardNumber.length >= 16) {
+                    const masked = currentUser.cardNumber.replace(/(\d{4})(\d{4})(\d{4})(\d{4})/, '$1-$2-$3-$4');
+                    document.getElementById('cardNumber').textContent = masked;
+                    document.getElementById('bankCard').style.display = 'block';
+                }
+
+                // شبکه‌های اجتماعی
+                renderSocialLinks(currentUser.socialLinks || {});
+                
+                // لینک‌های مفید
+                renderLinks(currentLinks);
+                
+                // گالری
+                renderGallery(currentPortfolio);
+                
+                // فرم تماس (فقط اگر اشتراک ویژه داشته باشد)
+                if (currentUser.subscription === 'premium') {
+                    document.getElementById('contactForm').style.display = 'block';
+                }
+                
+            } catch (err) {
+                console.error(err);
+                document.getElementById('name').textContent = 'خطا در بارگذاری';
+            }
+        }
+
+        function renderSocialLinks(socials) {
+            const platforms = [
+                { id: 'bale', name: 'بله', icon: '🔵', color: '#00AEEF' },
+                { id: 'eita', name: 'ایتا', icon: '🟣', color: '#9C27B0' },
+                { id: 'rubika', name: 'روبیکا', icon: '🟠', color: '#FF9800' },
+                { id: 'soroush', name: 'سروش', icon: '🟢', color: '#4CAF50' },
+                { id: 'aparat', name: 'آپارات', icon: '🔴', color: '#E53935' },
+                { id: 'gap', name: 'گپ', icon: '💬', color: '#2196F3' },
+                { id: 'shad', name: 'شاد', icon: '📚', color: '#3F51B5' },
+                { id: 'telegram', name: 'تلگرام', icon: '✈️', color: '#0088cc' },
+                { id: 'instagram', name: 'اینستاگرام', icon: '📸', color: '#E4405F' }
+            ];
+            
+            let html = '';
+            for (let p of platforms) {
+                if (socials[p.id]) {
+                    html += `<a href="${socials[p.id]}" class="social-icon" style="background: ${p.color}; color: white; text-decoration: none;" target="_blank">${p.icon}</a>`;
+                }
+            }
+            document.getElementById('socialGrid').innerHTML = html || '<p style="color: #999; text-align: center;">هیچ شبکه اجتماعی اضافه نشده است</p>';
+        }
+
+        function renderLinks(links) {
+            if (!links || links.length === 0) {
+                document.getElementById('linksList').innerHTML = '<p style="color: #999; text-align: center; padding: 20px;">هیچ لینکی اضافه نشده است</p>';
+                return;
+            }
+            
+            let html = '';
+            for (let link of links) {
+                html += `
+                    <a href="${link.url}" class="link-item" target="_blank" rel="noopener">
+                        <div class="link-icon">🔗</div>
+                        <div class="link-title">${escapeHtml(link.title)}</div>
+                        <div class="link-arrow">›</div>
+                    </a>
+                `;
+            }
+            document.getElementById('linksList').innerHTML = html;
+        }
+
+        function renderGallery(portfolio) {
+            if (!portfolio || portfolio.length === 0) {
+                document.getElementById('galleryTitle').style.display = 'none';
+                return;
+            }
+            
+            document.getElementById('galleryTitle').style.display = 'block';
+            let html = '';
+            for (let item of portfolio) {
+                if (item.type === 'image') {
+                    html += `<img src="${item.filePath}" class="gallery-item" onclick="openModal('${item.filePath}', 'image')">`;
+                } else {
+                    html += `<video src="${item.filePath}" class="gallery-item" onclick="openModal('${item.filePath}', 'video')"></video>`;
+                }
+            }
+            document.getElementById('galleryGrid').innerHTML = html;
+        }
+
+        function openModal(src, type) {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modalContent');
+            
+            if (type === 'image') {
+                content.innerHTML = `<img src="${src}" alt="گالری">`;
+            } else {
+                content.innerHTML = `<video src="${src}" controls autoplay></video>`;
+            }
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            document.getElementById('modalContent').innerHTML = '';
+        }
+
+        function goToBooking() {
+            window.location.href = `/booking/${currentUsername}`;
+        }
+
+        function callPhone() {
+            if (currentUser && currentUser.phone) {
+                window.location.href = `tel:${currentUser.phone}`;
+            }
+        }
+
+        function openMap() {
+            if (currentUser && currentUser.address) {
+                window.open(`https://www.google.com/maps?q=${encodeURIComponent(currentUser.address)}`);
+            }
+        }
+
+        function copyCard() {
+            if (currentUser && currentUser.cardNumber) {
+                navigator.clipboard.writeText(currentUser.cardNumber);
+                showToast('شماره کارت کپی شد');
+            }
+        }
+
+        async function sendContactMessage() {
+            const name = document.getElementById('contactName').value;
+            const phone = document.getElementById('contactPhone').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            if (!message) {
+                showToast('لطفاً متن پیام را وارد کنید');
+                return;
+            }
+            
+            // اینجا می‌توانید API ارسال پیام را اضافه کنید
+            // فعلاً فقط نوتیفیکیشن نمایش می‌دهیم
+            showToast('پیام شما ارسال شد. به زودی پاسخ داده می‌شود.');
+            document.getElementById('contactName').value = '';
+            document.getElementById('contactPhone').value = '';
+            document.getElementById('contactMessage').value = '';
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        // بارگذاری اولیه
+        loadProfile();
+    </script>
+</body>
+</html>

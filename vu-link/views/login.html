@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Vu Link - ورود | ثبت‌نام</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tahoma', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .card {
+            background: white;
+            border-radius: 32px;
+            padding: 40px 28px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: inherit;
+            text-align: left;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .input-group input[type="tel"] {
+            text-align: left;
+            direction: ltr;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            margin-top: 12px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .message {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+
+        .message.error {
+            background: #fee;
+            color: #c00;
+        }
+
+        .message.success {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .step {
+            transition: all 0.3s;
+        }
+
+        .phone-preview {
+            background: #f5f5f5;
+            padding: 12px;
+            border-radius: 12px;
+            margin: 16px 0;
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="logo">
+                ✨ Vu Link
+            </div>
+            <div class="subtitle">
+                پلتفرم حرفه‌ای اشتراک‌گذاری صفحات مجازی
+            </div>
+
+            <!-- مرحله 1: وارد کردن شماره -->
+            <div id="step1" class="step">
+                <div class="input-group">
+                    <label>📱 شماره موبایل</label>
+                    <input type="tel" id="phone" placeholder="09123456789" maxlength="11">
+                </div>
+                <button class="btn" onclick="sendOTP()">ارسال کد تایید</button>
+                <div class="subtitle" style="margin-top: 20px; font-size: 12px; color: #999;">
+                    کد تستی: 12345
+                </div>
+            </div>
+
+            <!-- مرحله 2: وارد کردن کد -->
+            <div id="step2" class="step hidden">
+                <div class="phone-preview" id="phonePreview"></div>
+                <div class="input-group">
+                    <label>🔐 کد تایید</label>
+                    <input type="text" id="otpCode" placeholder="12345" maxlength="5">
+                </div>
+                <button class="btn" onclick="verifyOTP()">تایید و ورود</button>
+                <button class="btn btn-secondary" onclick="goBack()">بازگشت</button>
+            </div>
+
+            <div id="message" class="message hidden"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentPhone = '';
+
+        function showMessage(text, type = 'error') {
+            const msgDiv = document.getElementById('message');
+            msgDiv.textContent = text;
+            msgDiv.className = `message ${type}`;
+            msgDiv.classList.remove('hidden');
+            setTimeout(() => {
+                msgDiv.classList.add('hidden');
+            }, 3000);
+        }
+
+        async function sendOTP() {
+            const phone = document.getElementById('phone').value;
+            if (!phone || phone.length < 11) {
+                showMessage('لطفاً شماره موبایل معتبر وارد کنید');
+                return;
+            }
+
+            try {
+                const res = await fetch('/send-otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone })
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    currentPhone = phone;
+                    document.getElementById('phonePreview').textContent = `کد برای ${phone} ارسال شد`;
+                    document.getElementById('step1').classList.add('hidden');
+                    document.getElementById('step2').classList.remove('hidden');
+                    showMessage('کد 12345 را وارد کنید', 'success');
+                } else {
+                    showMessage(data.message || 'خطا در ارسال کد');
+                }
+            } catch (err) {
+                showMessage('خطا در ارتباط با سرور');
+            }
+        }
+
+        async function verifyOTP() {
+            const code = document.getElementById('otpCode').value;
+            if (!code) {
+                showMessage('لطفاً کد تایید را وارد کنید');
+                return;
+            }
+
+            try {
+                const res = await fetch('/verify-otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code })
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    showMessage('ورود موفق! در حال انتقال...', 'success');
+                    setTimeout(() => {
+                        window.location.href = data.redirect;
+                    }, 1000);
+                } else {
+                    showMessage(data.message || 'کد نادرست است');
+                }
+            } catch (err) {
+                showMessage('خطا در ارتباط با سرور');
+            }
+        }
+
+        function goBack() {
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step1').classList.remove('hidden');
+            document.getElementById('otpCode').value = '';
+        }
+    </script>
+</body>
+</html>
